@@ -12,7 +12,7 @@ treesitter.setup({
     additional_vim_regex_highlighting = false,
   },
   -- enable indentation
-  indent = { enable = true },
+  indent = { enable = true, disable = { "yaml" } },
   -- enable autotagging (w/ nvim-ts-autotag plugin)
   autotag = { enable = true },
   -- ensure these language parsers are installed
@@ -35,6 +35,7 @@ treesitter.setup({
     "rust",
     "dockerfile",
     "gitignore",
+    "sql",
   },
   -- auto install above language parsers
   auto_install = true,
