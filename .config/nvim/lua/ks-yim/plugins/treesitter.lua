@@ -22,6 +22,7 @@ treesitter.setup({
     "javascript",
     "typescript",
     "tsx",
+    "go",
     "yaml",
     "html",
     "css",
