@@ -25,7 +25,7 @@ local on_attach = function(client, bufnr)
 
   -- set keybinds
   keymap.set("n", "gf", function()
-    vim.lsp.buf.references()
+    require("telescope.builtin").lsp_references()
   end, opts) -- show definition, references
   keymap.set("n", "gD", function()
     vim.lsp.buf.declaration()
