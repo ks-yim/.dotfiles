@@ -14,7 +14,7 @@ end
 telescope.setup({
   -- configure custom mappings
   defaults = {
-    path_display = { "smart" },
+    path_display = { "truncate" },
     mappings = {
       i = {
         ["<C-k>"] = actions.move_selection_previous, -- move to prev result
@@ -23,6 +23,13 @@ telescope.setup({
       },
     },
   },
+  -- configure extensions
+  extensions = {
+    ["ui-select"] = {
+      require("telescope.themes").get_dropdown({}),
+    },
+  },
 })
 
 telescope.load_extension("fzf")
+telescope.load_extension("ui-select")

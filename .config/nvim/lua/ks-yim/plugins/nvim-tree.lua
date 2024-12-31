@@ -34,6 +34,9 @@ nvimtree.setup({
       },
     },
   },
+  view = {
+    adaptive_size = true,
+  },
   -- 	git = {
   -- 		ignore = false,
   -- 	},
