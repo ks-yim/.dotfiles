@@ -24,11 +24,11 @@ nvimtree.setup({
       },
     },
   },
-  -- disable window_picker for
-  -- explorer to work well with
-  -- window splits
   actions = {
     open_file = {
+      -- disable window_picker for
+      -- explorer to work well with
+      -- window splits
       window_picker = {
         enable = false,
       },
@@ -43,7 +43,6 @@ nvimtree.setup({
 })
 
 -- open nvim-tree on setup
-
 local function open_nvim_tree(data)
   -- buffer is a [No Name]
   local no_name = data.file == "" and vim.bo[data.buf].buftype == ""
@@ -64,4 +63,26 @@ local function open_nvim_tree(data)
   require("nvim-tree.api").tree.open()
 end
 
+-- close nvim-tree automatically when all buffers are closed
+local function close_nvim_tree_upon_all_windows_closed()
+  local function is_any_modified_buffer_open(buffers)
+    for _, v in pairs(buffers) do
+      if v.name:match("NvimTree_") == nil then
+        return true
+      end
+    end
+
+    return false
+  end
+
+  if
+    #vim.api.nvim_list_wins() == 1
+    and vim.api.nvim_buf_get_name(0):match("NvimTree_") ~= nil
+    and is_any_modified_buffer_open(vim.fn.getbufinfo({ bufmodified = 1 })) == false
+  then
+    vim.cmd("quit")
+  end
+end
+
 vim.api.nvim_create_autocmd({ "VimEnter" }, { callback = open_nvim_tree })
+vim.api.nvim_create_autocmd({ "BufEnter" }, { callback = close_nvim_tree_upon_all_windows_closed, nested = true })
