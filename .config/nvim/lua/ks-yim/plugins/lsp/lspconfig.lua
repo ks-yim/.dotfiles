@@ -10,6 +10,12 @@ if not cmp_nvim_lsp_status then
   return
 end
 
+-- import telescope.builtin safely
+local telescope_builtin_status, telescope_builtin = pcall(require, "telescope.builtin")
+if not telescope_builtin_status then
+  return
+end
+
 local keymap = vim.keymap -- for conciseness
 
 -- enable keybinds only for when lsp server available
@@ -19,18 +25,16 @@ local on_attach = function(client, bufnr)
 
   -- set keybinds
   keymap.set("n", "gf", function()
-    require("telescope.builtin").lsp_references({
-      show_line = false,
-    })
+    telescope_builtin.lsp_references({ show_line = false })
   end, opts) -- show definition, references
   keymap.set("n", "gD", function()
     vim.lsp.buf.declaration()
   end, opts) -- got to declaration
   keymap.set("n", "gd", function()
-    vim.lsp.buf.definition()
+    telescope_builtin.lsp_definitions({ show_line = false })
   end, opts) -- see definition and make edits in window
   keymap.set("n", "gi", function()
-    require("telescope.builtin").lsp_implementations()
+    telescope_builtin.lsp_implementations({ show_line = false })
   end, opts) -- go to implementation
   keymap.set("n", "<leader>ca", function()
     vim.lsp.buf.code_action()

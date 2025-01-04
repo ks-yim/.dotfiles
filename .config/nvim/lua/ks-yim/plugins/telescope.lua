@@ -10,11 +10,22 @@ if not actions_setup then
   return
 end
 
+-- import themes safely
+local themes_setup, themes = pcall(require, "telescope.themes")
+if not themes_setup then
+  return
+end
+
 -- configure telescope
 telescope.setup({
   -- configure custom mappings
   defaults = {
     path_display = { "truncate" },
+    layout_config = {
+      horizontal = {
+        preview_width = 0.6,
+      },
+    },
     mappings = {
       i = {
         ["<C-k>"] = actions.move_selection_previous, -- move to prev result
@@ -26,7 +37,7 @@ telescope.setup({
   -- configure extensions
   extensions = {
     ["ui-select"] = {
-      require("telescope.themes").get_dropdown({}),
+      themes.get_cursor({}),
     },
   },
 })
