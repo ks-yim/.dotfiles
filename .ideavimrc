@@ -1,0 +1,34 @@
+" set leader key to space
+let mapleader = " "
+
+set relativenumber
+set number
+
+nmap s <nop>
+
+" increment/decrement numbers
+nmap <leader>+ <C-a>
+nmap <leader>- <C-x>
+
+" window management
+nmap <leader>sv <C-w>v
+nmap <leader>sh <C-w>s
+nmap <leader>se <C-w>=
+nmap <leader>sx :close<CR>
+
+nmap <leader>to :tabnew<CR>
+nmap <leader>tx :tabclose<CR>
+nmap <leader>tn :tabn<CR>
+nmap <leader>tp :tabp<CR>
+
+nmap gf :action GotoDeclaration<CR>
+nmap gi :action GotoImplementation<CR>
+nmap gu :action GotoSuperMethod<CR>
+nmap gb <F4>
+nmap <leader>ff :action SearchEverywhere<CR>
+nmap <leader>e :action ActivateProjectToolWindow<CR>
+nmap <leader>c :action ActivateTerminalToolWindow<CR>
+nmap ]d :action GotoNextError<CR>
+nmap [d :action GotoPreviousError<CR>
+
+nmap <leader>rn :action RenameElement<CR>
