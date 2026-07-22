@@ -16,6 +16,12 @@ if not telescope_builtin_status then
   return
 end
 
+-- import lspconfig.util safely
+local util_status, util = pcall(require, "lspconfig.util")
+if not util_status then
+  return
+end
+
 local keymap = vim.keymap -- for conciseness
 
 -- enable keybinds only for when lsp server available
@@ -180,4 +186,42 @@ lspconfig["gopls"].setup({
       staticcheck = true,
     },
   },
+})
+
+-- configure cpp server
+lspconfig["clangd"].setup({
+  capabilities = capabilities,
+  on_attach = on_attach,
+  cmd = {
+    "clangd",
+    "--background-index",
+    "--clang-tidy",
+    "--completion-style=detailed",
+    "--header-insertion=iwyu",
+    "--pch-storage=memory",
+    "--query-driver=**",
+  },
+  root_dir = function(fname)
+    local f_realpath = vim.uv.fs_realpath(fname) or fname
+
+    -- Project root
+    local root = util.root_pattern("compile_commands.json")(f_realpath)
+    if root then
+      return root
+    end
+
+    -- Bazel external real path
+    --   when: <output_base>/external/<repo>/...
+    --   find: <output_base>/execroot/<workspace>/compile_commands.json
+    local external = f_realpath:match("^(.*)/external/[^/]+/")
+    if external then
+      local execroot = external .. "/execroot"
+      local matches = vim.fn.glob(execroot .. "/*/compile_commands.json", false, true)
+      if #matches > 0 then
+        return vim.fs.dirname(matches[1])
+      end
+    end
+
+    return nil
+  end,
 })
