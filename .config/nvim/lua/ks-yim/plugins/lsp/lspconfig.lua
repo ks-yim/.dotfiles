@@ -190,38 +190,22 @@ lspconfig["gopls"].setup({
 
 -- configure cpp server
 lspconfig["clangd"].setup({
-  capabilities = capabilities,
+  capabilities = vim.tbl_deep_extend("force", {}, capabilities, {
+    offsetEncoding = { "utf-16" },
+  }),
   on_attach = on_attach,
   cmd = {
     "clangd",
     "--background-index",
     "--clang-tidy",
     "--completion-style=detailed",
+    "--fallback-style=llvm",
     "--header-insertion=iwyu",
     "--pch-storage=memory",
     "--query-driver=**",
   },
-  root_dir = function(fname)
-    local f_realpath = vim.uv.fs_realpath(fname) or fname
-
-    -- Project root
-    local root = util.root_pattern("compile_commands.json")(f_realpath)
-    if root then
-      return root
-    end
-
-    -- Bazel external real path
-    --   when: <output_base>/external/<repo>/...
-    --   find: <output_base>/execroot/<workspace>/compile_commands.json
-    local external = f_realpath:match("^(.*)/external/[^/]+/")
-    if external then
-      local execroot = external .. "/execroot"
-      local matches = vim.fn.glob(execroot .. "/*/compile_commands.json", false, true)
-      if #matches > 0 then
-        return vim.fs.dirname(matches[1])
-      end
-    end
-
-    return nil
+  root_dir = vim.fn.getcwd(),
+  on_new_config = function(conf, root_dir)
+    table.insert(conf.cmd, "--compile-commands-dir=" .. root_dir)
   end,
 })
