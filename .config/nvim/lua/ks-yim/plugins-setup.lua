@@ -61,7 +61,7 @@ return packer.startup(function(use)
 
   -- fuzzy finding w/ telescope
   use({ "nvim-telescope/telescope-fzf-native.nvim", run = "make" }) -- dependency for better sorting performance
-  use({ "nvim-telescope/telescope.nvim", branch = "0.1.x" }) -- fuzzy finder
+  use({ "nvim-telescope/telescope.nvim" }) -- fuzzy finder
   use({ "nvim-telescope/telescope-ui-select.nvim" })
 
   -- autocompletion
@@ -84,7 +84,8 @@ return packer.startup(function(use)
   use("onsails/lspkind.nvim") -- vs-code like icons for autocompletion
 
   -- formatting & linting
-  use("jose-elias-alvarez/null-ls.nvim") -- configure formatters & linters
+  use("nvimtools/none-ls.nvim") -- configure formatters & linters; successor of null-ls
+  use("nvimtools/none-ls-extras.nvim")
   use("jayp0521/mason-null-ls.nvim") -- bridges gap b/w mason & null-ls
 
   -- treesitter configuration
@@ -106,6 +107,9 @@ return packer.startup(function(use)
 
   -- plugin for indentation guides
   use("lukas-reineke/indent-blankline.nvim")
+
+  -- nvim-jdtls
+  use("mfussenegger/nvim-jdtls")
 
   if packer_bootstrap then
     require("packer").sync()

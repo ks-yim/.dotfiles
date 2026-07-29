@@ -59,3 +59,61 @@ keymap.set("n", "<leader>gs", "<cmd>Telescope git_status<cr>") -- list current c
 
 -- restart lsp server (not on youtube nvim video)
 keymap.set("n", "<leader>rs", ":LspRestart<CR>") -- mapping to restart lsp if necessary
+
+local M = {}
+
+-- enable keybinds only for when lsp server available
+M.bind_lsp_keymap = function(client, bufnr)
+  local telescope_builtin_status, telescope_builtin = pcall(require, "telescope.builtin")
+  if not telescope_builtin_status then
+    return
+  end
+
+  -- keybind options
+  local opts = { noremap = true, silent = true, buffer = bufnr }
+
+  -- set keybinds
+  keymap.set("n", "gf", function()
+    telescope_builtin.lsp_references({ show_line = false })
+  end, opts) -- show definition, references
+  keymap.set("n", "gD", function()
+    vim.lsp.buf.declaration()
+  end, opts) -- got to declaration
+  keymap.set("n", "gd", function()
+    telescope_builtin.lsp_definitions({ show_line = false })
+  end, opts) -- see definition and make edits in window
+  keymap.set("n", "gi", function()
+    telescope_builtin.lsp_implementations({ show_line = false })
+  end, opts) -- go to implementation
+  keymap.set("n", "<leader>ca", function()
+    vim.lsp.buf.code_action()
+  end, opts) -- see available code actions
+  keymap.set("n", "<leader>rn", function()
+    vim.lsp.buf.rename()
+  end, opts) -- smart rename
+  keymap.set("n", "<leader>D", function()
+    vim.diagnostic.open_float(0, { scope = "line" })
+  end, opts) -- show diagnostics for line
+  keymap.set("n", "<leader>d", function()
+    vim.diagnostic.open_float(0, { scope = "cursor" })
+  end, opts)
+  keymap.set("n", "[d", function()
+    vim.diagnostic.goto_prev()
+  end, opts) -- jump to previous diagnostic in buffer
+  keymap.set("n", "]d", function()
+    vim.diagnostic.goto_next()
+  end, opts) -- jump to next diagnostic in buffer
+  keymap.set("n", "K", function()
+    vim.lsp.buf.hover()
+  end, opts) -- show documentation for what is under cursor
+  keymap.set("n", "<leader>o", "<cmd>LSoutlineToggle<CR>", opts) -- see outline on right hand side
+
+  -- typescript specific keymaps (e.g. rename file and update imports)
+  if client.name == "ts_ls" then
+    keymap.set("n", "<leader>rf", ":TypescriptRenameFile<CR>", opts) -- rename file and update imports
+    keymap.set("n", "<leader>oi", ":TypescriptOrganizeImports<CR>", opts) -- organize imports
+    keymap.set("n", "<leader>ru", ":TypescriptRemoveUnused<CR>", opts) -- remove unused variables
+  end
+end
+
+return M
