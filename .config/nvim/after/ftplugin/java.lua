@@ -5,7 +5,7 @@ if not root_dir then
 end
 
 local home = os.getenv("HOME")
-local bind_lsp_keymap = require("ks-yim.core.keymaps").bind_lsp_keymap
+local augroup = vim.api.nvim_create_augroup("JdtlsFormatting", {})
 
 -- See `:help vim.lsp.start` for an overview of the supported `config` options.
 local config = {
@@ -30,8 +30,22 @@ local config = {
   -- `root_dir` must point to the root of your project.
   -- See `:help vim.fs.root`
   root_dir = root_dir,
-  on_attach = bind_lsp_keymap,
-
+  on_attach = function(current_client, bufnr)
+    vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
+    vim.api.nvim_create_autocmd("BufWritePre", {
+      group = augroup,
+      buffer = bufnr,
+      callback = function()
+        vim.lsp.buf.format({
+          filter = function(client)
+            return client.name == "jdtls"
+          end,
+          bufnr = bufnr,
+          timeout_ms = 10000,
+        })
+      end,
+    })
+  end,
   -- Here you can configure eclipse.jdt.ls specific settings
   -- See https://github.com/eclipse/eclipse.jdt.ls/wiki/Running-the-JAVA-LS-server-from-the-command-line#initialize-request
   -- for a list of options

@@ -99,8 +99,7 @@ vim.lsp.config("clangd", {
   root_dir = vim.fn.getcwd(),
   cmd = function(dispatchers, config)
     local cmd = {
-      -- TODO(ks-yim): Use the one managed by mason
-      "clangd",
+      vim.fn.stdpath("data") .. "/mson/bin/clangd",
       "--background-index",
       "--clang-tidy",
       "--completion-style=detailed",
