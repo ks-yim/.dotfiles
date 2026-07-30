@@ -54,6 +54,7 @@ null_ls.setup({
     formatting.yamlfmt, -- yaml formatter
     formatting.gofmt, -- go formatter
     formatting.clang_format, -- clang formatter
+    formatting.ktlint, -- kotlin formatter
     rustfmt, -- rust formatter
     eslint_d, -- js/ts linter
   },
@@ -71,6 +72,7 @@ null_ls.setup({
               return client.name == "null-ls"
             end,
             bufnr = bufnr,
+            timeout_ms = 10000,
           })
         end,
       })

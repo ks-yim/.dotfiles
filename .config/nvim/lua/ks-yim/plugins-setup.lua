@@ -110,6 +110,8 @@ return packer.startup(function(use)
 
   -- nvim-jdtls
   use("mfussenegger/nvim-jdtls")
+  -- kotlin-nvim
+  use("AlexandrosAlexiou/kotlin.nvim")
 
   if packer_bootstrap then
     require("packer").sync()
