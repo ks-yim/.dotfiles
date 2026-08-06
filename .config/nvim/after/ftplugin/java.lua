@@ -1,3 +1,11 @@
+local opt = vim.opt -- for conciseness
+
+-- tabs & indentation
+opt.tabstop = 4
+opt.shiftwidth = 4
+opt.softtabstop = 4
+opt.expandtab = true
+
 local root_dir = vim.fs.root(0, { "gradlew", ".git", "mvnw" })
 
 if not root_dir then
@@ -30,7 +38,7 @@ local config = {
   -- `root_dir` must point to the root of your project.
   -- See `:help vim.fs.root`
   root_dir = root_dir,
-  on_attach = function(current_client, bufnr)
+  on_attach = function(_, bufnr)
     vim.api.nvim_clear_autocmds({ group = augroup, buffer = bufnr })
     vim.api.nvim_create_autocmd("BufWritePre", {
       group = augroup,
@@ -51,14 +59,6 @@ local config = {
   -- for a list of options
   settings = {
     java = {
-      import = {
-        gradle = {
-          enabled = true,
-          wrapper = {
-            enabled = true,
-          },
-        },
-      },
       configuration = {
         updateBuildConfiguration = "interactive",
         runtimes = {
@@ -67,6 +67,20 @@ local config = {
             path = home .. "/.sdkman/candidates/java/21.0.1-tem/",
             default = true,
           },
+        },
+      },
+      import = {
+        gradle = {
+          enabled = true,
+          wrapper = {
+            enabled = true,
+          },
+        },
+      },
+      format = {
+        enabled = true,
+        settings = {
+          url = home .. "/.config/jdtls-format-rules.xml",
         },
       },
     },
@@ -83,4 +97,5 @@ local config = {
     bundles = {},
   },
 }
+
 require("jdtls").start_or_attach(config)

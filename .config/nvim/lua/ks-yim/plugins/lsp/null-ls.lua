@@ -53,6 +53,7 @@ null_ls.setup({
     formatting.stylua, -- lua formatter
     formatting.yamlfmt, -- yaml formatter
     formatting.gofmt, -- go formatter
+    formatting.ktlint, -- kotlin formatter
     formatting.clang_format.with({ disabled_filetypes = { "java" } }), -- clang formatter
     rustfmt, -- rust formatter
     eslint_d, -- js/ts linter
