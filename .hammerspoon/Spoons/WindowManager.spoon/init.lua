@@ -7,7 +7,7 @@ M.config = {
 	animationDuration = 0,
 	modifier = {
 		arrange = { "ctrl", "alt" },
-		screen = { "ctrl", "alt", "cmd" },
+		screen = { "ctrl", "shift", "cmd" },
 	},
 }
 
@@ -59,8 +59,8 @@ local function fallbackFrame(window)
 	local frame = {}
 	frame.h = (screenFrame.h / 3) * 2
 	frame.w = (screenFrame.w / 3) * 2
-	frame.y = (screenFrame.h / 6)
-	frame.x = (screenFrame.w / 6)
+	frame.y = screenFrame.y + (screenFrame.h / 6)
+	frame.x = screenFrame.x + (screenFrame.w / 6)
 
 	return frame
 end
@@ -135,27 +135,22 @@ function M:togglePosition(direction)
 	local screenFrame = window:screen():frame()
 	local windowId = window:id()
 
-	local newFrame = {}
+	-- Window frames use global coordinates, including the screen's origin.
+	local newFrame = { x = screenFrame.x, y = screenFrame.y }
 	if direction == DIRECTION.NORTH then
 		newFrame.w = screenFrame.w
 		newFrame.h = screenFrame.h / 2
-		newFrame.x = 0
-		newFrame.y = 0
 	elseif direction == DIRECTION.EAST then
 		newFrame.w = screenFrame.w / 2
 		newFrame.h = screenFrame.h
-		newFrame.x = newFrame.w
-		newFrame.y = 0
+		newFrame.x = screenFrame.x + newFrame.w
 	elseif direction == DIRECTION.SOUTH then
 		newFrame.w = screenFrame.w
 		newFrame.h = screenFrame.h / 2
-		newFrame.x = 0
-		newFrame.y = newFrame.h
+		newFrame.y = screenFrame.y + newFrame.h
 	elseif direction == DIRECTION.WEST then
 		newFrame.w = screenFrame.w / 2
 		newFrame.h = screenFrame.h
-		newFrame.x = 0
-		newFrame.y = 0
 	else
 		-- Should not happen
 		M.logger.e("Undefined DIRECTION")
@@ -193,7 +188,7 @@ function M:moveWindow(direction)
 	elseif direction == DIRECTION.SOUTH then
 		window:moveOneScreenSouth(nil, nil, self.config.animationDuration)
 	elseif direction == DIRECTION.WEST then
-		window:moveOneScreenSouth(nil, nil, self.config.animationDuration)
+		window:moveOneScreenWest(nil, nil, self.config.animationDuration)
 	else
 		-- Should not happen
 		M.logger.e("Undefined DIRECTION")
