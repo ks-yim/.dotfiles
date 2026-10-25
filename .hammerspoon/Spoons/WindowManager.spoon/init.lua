@@ -7,7 +7,8 @@ M.config = {
 	animationDuration = 0,
 	modifier = {
 		arrange = { "ctrl", "alt" },
-		screen = { "ctrl", "shift", "cmd" },
+		screen = { "ctrl", "alt", "shift" },
+		focus = { "ctrl", "cmd" },
 	},
 }
 
@@ -101,6 +102,20 @@ function M:bindKeys()
 	hs.hotkey.bind(self.config.modifier.screen, "left", function()
 		self:moveWindow(DIRECTION.WEST)
 	end)
+
+	-- Focus move over windows shorcuts
+	hs.hotkey.bind(self.config.modifier.focus, "h", function()
+		self:moveFocus(DIRECTION.WEST)
+	end)
+	hs.hotkey.bind(self.config.modifier.focus, "j", function()
+		self:moveFocus(DIRECTION.SOUTH)
+	end)
+	hs.hotkey.bind(self.config.modifier.focus, "k", function()
+		self:moveFocus(DIRECTION.NORTH)
+	end)
+	hs.hotkey.bind(self.config.modifier.focus, "l", function()
+		self:moveFocus(DIRECTION.EAST)
+	end)
 end
 
 function M:toggleFullScreen()
@@ -189,6 +204,27 @@ function M:moveWindow(direction)
 		window:moveOneScreenSouth(nil, nil, self.config.animationDuration)
 	elseif direction == DIRECTION.WEST then
 		window:moveOneScreenWest(nil, nil, self.config.animationDuration)
+	else
+		-- Should not happen
+		M.logger.e("Undefined DIRECTION")
+		return
+	end
+end
+
+function M:moveFocus(direction)
+	local window = currentWindow()
+	if not window then
+		return
+	end
+
+	if direction == DIRECTION.WEST then
+		window:focusWindowWest()
+	elseif direction == DIRECTION.SOUTH then
+		window:focusWindowSouth()
+	elseif direction == DIRECTION.NORTH then
+		window:focusWindowNorth()
+	elseif direction == DIRECTION.EAST then
+		window:focusWindowEast()
 	else
 		-- Should not happen
 		M.logger.e("Undefined DIRECTION")
