@@ -31,12 +31,13 @@
   ```
 
 - Prefer the "Result<T, E>" pattern so that function signature describes what errors the call should
-  handle. Exceptions are evil unless they are really necessary.
-  Use the implementation in ~/.codex/_templates/Result.kt if a project you are working on doesn't
-  have a similar implementation.
+  handle. Exceptions are evil unless they are really necessary. Use the implementation in
+  ~/.codex/_templates/Result.kt if a project you are working on doesn't have a similar
+  implementation.
 
 - Use multline comment style when you add function or class docs, even if the doc string contains
-  only a single line.
+  only a single line. In rust code, though, never write block comments and keep strictly to the
+  language convention.
 
   ```kotlin
   /**
