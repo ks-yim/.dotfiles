@@ -1,4 +1,4 @@
 command = /bin/zsh -l -c "tmux has-session -t default 2>/dev/null && tmux attach-session -t default || tmux new-session -s default"
-background-opacity = 0.9
+background-opacity = 0.98
 font-family = MesloLGS NF
 keybind = ctrl+option+enter=unbind

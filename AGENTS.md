@@ -5,9 +5,9 @@
 - Readibility matters not only for both the user and YOU to reason about the code.
 - Be careful with destructive actions that are not explicitly requested by the user.
 - Be pragmatic when you are writing tests.
-- Comments are a greate way to clarify functionality and how code is used. However, don't comment
-  every line especially when code just explains what it does explicitly.
-- Keep comments up to date. When making changes, it's important to keep things in sync.
+- Comments are evil in most cases. Function contracts should almost always be enforced by strong
+  typing, not by comments. Leave comments only when there's no effecitve way to enforce contracts
+  via strong typing or doing so comes with too much trade-offs.
 
 # Coding Style - general
 
@@ -31,9 +31,7 @@
   ```
 
 - Prefer the "Result<T, E>" pattern so that function signature describes what errors the call should
-  handle. Exceptions are evil unless they are really necessary. Use the implementation in
-  ~/.codex/_templates/Result.kt if a project you are working on doesn't have a similar
-  implementation.
+  handle. Exceptions are evil.
 
 - Use multline comment style when you add function or class docs, even if the doc string contains
   only a single line. In rust code, though, never write block comments and keep strictly to the
