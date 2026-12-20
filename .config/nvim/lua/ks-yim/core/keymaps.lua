@@ -92,6 +92,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
     keymap.set("n", "gi", function()
       telescope_builtin.lsp_implementations({ show_line = false })
     end, opts) -- go to implementation
+    keymap.set("n", "gy", function()
+      telescope_builtin.lsp_type_definitions()
+    end, opts) -- go to type definition
+    keymap.set("n", "<leader>ci", function()
+      telescope_builtin.lsp_incoming_calls()
+    end, opts) -- see call hierarchy for incoming calls
+    keymap.set("n", "<leader>co", function()
+      telescope_builtin.lsp_outgoing_calls()
+    end, opts) -- see call hierarchy for outgoing calls
     keymap.set("n", "<leader>o", function()
       telescope_builtin.lsp_document_symbols()
     end, opts) -- see outline on right hand side
@@ -108,14 +117,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.diagnostic.open_float(0, { scope = "cursor" })
     end, opts)
     keymap.set("n", "[d", function()
-      vim.diagnostic.goto_prev()
+      vim.diagnostic.jump({ count = -1 })
     end, opts) -- jump to previous diagnostic in buffer
     keymap.set("n", "]d", function()
-      vim.diagnostic.goto_next()
+      vim.diagnostic.jump({ count = 1 })
     end, opts) -- jump to next diagnostic in buffer
     keymap.set("n", "K", function()
       vim.lsp.buf.hover()
     end, opts) -- show documentation for what is under cursor
+    keymap.set("n", "<leader>ih", function()
+      vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = bufnr }), { bufnr = bufnr })
+    end, opts) -- shows inferred types and parameter labels inline
 
     -- typescript specific keymaps (e.g. rename file and update imports)
     if client.name == "ts_ls" then
