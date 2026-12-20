@@ -1,4 +1,4 @@
-local opt = vim.opt -- for conciseness
+local opt = vim.opt_local -- for conciseness
 
 -- tabs & indentation
 opt.tabstop = 4
