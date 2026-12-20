@@ -92,6 +92,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     keymap.set("n", "gi", function()
       telescope_builtin.lsp_implementations({ show_line = false })
     end, opts) -- go to implementation
+    keymap.set("n", "<leader>o", function()
+      telescope_builtin.lsp_document_symbols()
+    end, opts) -- see outline on right hand side
     keymap.set("n", "<leader>ca", function()
       vim.lsp.buf.code_action()
     end, opts) -- see available code actions
@@ -113,7 +116,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     keymap.set("n", "K", function()
       vim.lsp.buf.hover()
     end, opts) -- show documentation for what is under cursor
-    keymap.set("n", "<leader>o", "<cmd>LSoutlineToggle<CR>", opts) -- see outline on right hand side
 
     -- typescript specific keymaps (e.g. rename file and update imports)
     if client.name == "ts_ls" then

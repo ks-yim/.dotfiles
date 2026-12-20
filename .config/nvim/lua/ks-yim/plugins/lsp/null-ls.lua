@@ -55,6 +55,10 @@ null_ls.setup({
     formatting.gofmt, -- go formatter
     formatting.ktlint, -- kotlin formatter
     formatting.clang_format.with({ disabled_filetypes = { "java" } }), -- clang formatter
+    formatting.swift_format.with({
+      command = "scrun",
+      args = { "swift-format" },
+    }),
     rustfmt, -- rust formatter
     eslint_d, -- js/ts linter
   },
