@@ -115,3 +115,22 @@ vim.lsp.config("clangd", {
     })
   end,
 })
+
+-- configure swift server
+vim.lsp.config("sourcekit", {
+  capabilities = vim.tbl_deep_extend("force", {}, capabilities, {
+    workspace = {
+      didChangeWatchedFiles = {
+        dynamicRegistration = true,
+      },
+    },
+    textDocument = {
+      diagnostic = {
+        dynamicRegistration = true,
+        relatedDocumentSupport = true,
+      },
+    },
+  }),
+  filetypes = { "swift" },
+})
+vim.lsp.enable("sourcekit")

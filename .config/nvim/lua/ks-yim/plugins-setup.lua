@@ -91,16 +91,13 @@ return packer.startup(function(use)
   -- treesitter configuration
   use({
     "nvim-treesitter/nvim-treesitter",
-    run = function()
-      local ts_update = require("nvim-treesitter.install").update({ with_sync = true })
-      ts_update()
-    end,
+    run = ":TSUpdate",
   })
   -- use("nvim-treesitter/playground")
 
   -- auto closing
   use("windwp/nvim-autopairs") -- autoclose parens, brackets, quotes, etc...
-  use({ "windwp/nvim-ts-autotag", after = "nvim-treesitter" }) -- autoclose tags
+  use("windwp/nvim-ts-autotag") -- autoclose tags
 
   -- git integration
   use("lewis6991/gitsigns.nvim") -- show line modifications on left hand side
@@ -112,6 +109,17 @@ return packer.startup(function(use)
   use("mfussenegger/nvim-jdtls")
   -- kotlin-nvim
   use("AlexandrosAlexiou/kotlin.nvim")
+
+  -- xcodebuild
+  use({
+    "wojciech-kulik/xcodebuild.nvim",
+    requires = {
+      "nvim-telescope/telescope.nvim",
+      "MunifTanjim/nui.nvim",
+      "nvim-tree/nvim-tree.lua",
+      "nvim-treesitter/nvim-treesitter",
+    },
+  })
 
   if packer_bootstrap then
     require("packer").sync()
