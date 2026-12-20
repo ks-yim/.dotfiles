@@ -107,6 +107,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     keymap.set("n", "<leader>ca", function()
       vim.lsp.buf.code_action()
     end, opts) -- see available code actions
+    keymap.set("n", "<leader>ws", function()
+      telescope_builtin.lsp_dynamic_workspace_symbols()
+    end, opts)
     keymap.set("n", "<leader>rn", function()
       vim.lsp.buf.rename()
     end, opts) -- smart rename
