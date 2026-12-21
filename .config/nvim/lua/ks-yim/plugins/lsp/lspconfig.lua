@@ -133,4 +133,14 @@ vim.lsp.config("sourcekit", {
   }),
   filetypes = { "swift" },
 })
+
 vim.lsp.enable("sourcekit")
+
+-- configure java, kotlin server
+local intellij_lsp_status, intellij_lsp = pcall(require, "intellij-lsp")
+if intellij_lsp_status then
+  intellij_lsp.setup({
+    -- EULA stands for End User License Agreement
+    -- accept_eula = true,
+  })
+end

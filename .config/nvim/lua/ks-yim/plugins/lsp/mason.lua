@@ -31,13 +31,7 @@ mason_lspconfig.setup({
     "lua_ls",
     "emmet_ls",
     "rust_analyzer",
-    "jdtls",
-    "kotlin_lsp",
     "clangd",
-  },
-  -- enabled within ftplugin/java.lua and ftplugin/kotlin.lua
-  automatic_enable = {
-    exclude = { "jdtls", "kotlin_lsp" },
   },
   -- auto-install configured servers (with lspconfig)
   automatic_installation = true, -- not the same as ensure_installed

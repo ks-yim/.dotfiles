@@ -16,6 +16,7 @@ treesitter.install({
   "json",
   "java",
   "javascript",
+  "kotlin",
   "typescript",
   "tsx",
   "go",
@@ -39,6 +40,7 @@ treesitter.install({
 local indent_disabled = {
   "yaml",
   "cpp",
+  "kotlin",
 }
 
 vim.api.nvim_create_autocmd("FileType", {

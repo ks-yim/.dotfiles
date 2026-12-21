@@ -105,10 +105,8 @@ return packer.startup(function(use)
   -- plugin for indentation guides
   use("lukas-reineke/indent-blankline.nvim")
 
-  -- nvim-jdtls
-  use("mfussenegger/nvim-jdtls")
-  -- kotlin-nvim
-  use("AlexandrosAlexiou/kotlin.nvim")
+  -- java, kotlin lsps
+  use("JetBrains/intellij-lsp.nvim")
 
   -- xcodebuild
   use({
