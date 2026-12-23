@@ -50,7 +50,7 @@ main() {
     ' <<< "$_payload" 2>/dev/null || true
   ) || true
 
-  if [[ -n "$_reason" && "$_reason" != "NO_TOOL_CALL" ]]; then
+  if [[ -n "$_reason" && "$_reason" == "USER_CANCELED" ]]; then
     complete
   fi
   if [[ "$_fully_idle" == "false" ]]; then
