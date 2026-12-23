@@ -15,6 +15,7 @@ vim.cmd([[ highlight NvimTreeIndentMarker guifg=#3FC5FF ]])
 nvimtree.setup({
   -- change folder arrow icons
   renderer = {
+    group_empty = true, -- collapse 1-child-folder-only directory into 1 line
     icons = {
       glyphs = {
         folder = {
